@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Memasukkan Gambar ke Canvas</title>
+    <style>
+        /* Gaya dasar untuk memperlihatkan batas canvas */
+        #myCanvas {
+            border: 2px solid #333;
+            display: block; /* Menghilangkan margin bawah default */
+            margin: 20px auto; /* Menengahkan canvas */
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="myCanvas" width="400" height="300"></canvas>
+
+    <script>
+        // Pastikan Anda sudah mengganti "anime_face.jpg" dengan nama file gambar Anda yang sebenarnya.
+        const imagePath = "564015163_1359555228869137_2088058738600050427_n.jpg"; 
+        
+        // --- Langkah 1: Mendapatkan Elemen Canvas dan Konteks ---
+        const canvas = document.getElementById('myCanvas');
+        const ctx = canvas.getContext('2d'); // '2d' adalah konteks yang paling umum untuk menggambar
+
+        // --- Langkah 2: Membuat Objek Gambar Baru ---
+        const img = new Image();
+
+        // --- Langkah 3: Menetapkan Sumber Gambar (Source) ---
+        img.src = imagePath;
+
+        // --- Langkah 4: Menggambar ke Canvas setelah Gambar Selesai Dimuat ---
+        // Jika Anda mencoba menggambar sebelum gambar dimuat, canvas akan kosong.
+        img.onload = function() {
+            // Fungsi yang akan dijalankan setelah gambar berhasil dimuat
+
+            // ctx.drawImage(image, x, y, width, height);
+
+            // Contoh 1: Menggambar gambar dengan ukuran aslinya
+            // ctx.drawImage(img, 0, 0); // (0, 0) adalah posisi kiri atas di canvas
+
+            // Contoh 2: Menggambar gambar dengan ukuran tertentu (misalnya 150x150)
+            const xPos = 50; // Posisi X (horizontal)
+            const yPos = 50; // Posisi Y (vertikal)
+            const drawWidth = 300; // Lebar gambar di canvas
+            const drawHeight = 200; // Tinggi gambar di canvas
+
+            ctx.drawImage(img, xPos, yPos, drawWidth, drawHeight);
+
+            // Opsional: Menambahkan teks di atas gambar
+            ctx.font = '30px Arial';
+            ctx.fillStyle = 'red';
+            ctx.fillText('Gambar Dimuat!', 50, 280); 
+        };
+
+        // Penanganan Error (jika gambar gagal dimuat)
+        img.onerror = function() {
+            console.error("Gambar gagal dimuat. Pastikan path gambar sudah benar.");
+            ctx.font = '20px Arial';
+            ctx.fillStyle = 'black';
+            ctx.fillText('GAGAL MEMUAT GAMBAR', 10, 50); 
+        };
+
+    </script>
+</body>
+</html>
